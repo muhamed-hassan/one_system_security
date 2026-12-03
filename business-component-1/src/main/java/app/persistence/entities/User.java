@@ -10,11 +10,13 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.Table;
 import javax.persistence.Transient;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+@Table
 @Entity
 public class User implements UserDetails {
 	
@@ -22,14 +24,19 @@ public class User implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
+	@Column
 	private String username;
 	
+	@Column
 	private String password;
 	
+	@Column
 	private String name;
 	
+	@Column
 	private String mobile;
 	
+	@Column
 	private String email;
 	
 	@Column(name = "account_non_expired")
@@ -41,6 +48,7 @@ public class User implements UserDetails {
     @Column(name = "credentials_non_expired")
     private boolean credentialsNonExpired;
 
+    @Column
     private boolean enabled;
     
     @ManyToOne
