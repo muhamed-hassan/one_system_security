@@ -33,7 +33,7 @@ public class UserService implements UserDetailsService {
 		
 		User user = userRepository.findByUsername(username);
 		
-		ArrayList<CustomGrantedAuthority> authorities = customGrantedAuthorityRepository.findAll(user.getSystemActor().getId());
+		ArrayList<CustomGrantedAuthority> authorities = customGrantedAuthorityRepository.findAllBySystemActorId(user.getSystemActor().getId());
 		user.setAuthorities(authorities);
 		
 		return user;

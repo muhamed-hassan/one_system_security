@@ -6,9 +6,10 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Repository;
 
 import app.persistence.entities.User;
+import lib.persistence.repositories.BaseRepository;
 
 @Repository
-public class UserRepository extends BaseRepository {
+public class UserRepository extends BaseRepository<User> {
 	
 	public User findByUsername(String username) {
 		

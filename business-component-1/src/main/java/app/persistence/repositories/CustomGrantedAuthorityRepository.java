@@ -5,11 +5,12 @@ import java.util.ArrayList;
 import org.springframework.stereotype.Repository;
 
 import app.persistence.entities.CustomGrantedAuthority;
+import lib.persistence.repositories.BaseRepository;
 
 @Repository
-public class CustomGrantedAuthorityRepository extends BaseRepository {
+public class CustomGrantedAuthorityRepository extends BaseRepository<CustomGrantedAuthority> {
 	
-	public ArrayList<CustomGrantedAuthority> findAll(int systemActorId) {
+	public ArrayList<CustomGrantedAuthority> findAllBySystemActorId(int systemActorId) {
 		
 		String query = "SELECT customGrantedAuthority " + 
 					   "FROM   CustomGrantedAuthority customGrantedAuthority " +
@@ -18,8 +19,7 @@ public class CustomGrantedAuthorityRepository extends BaseRepository {
 		ArrayList<CustomGrantedAuthority> authorities = (ArrayList<CustomGrantedAuthority>) entityManager
 																.createQuery(query, CustomGrantedAuthority.class)
 																.setParameter("idParam", systemActorId)
-																.getResultList();
-		
+																.getResultList();		
 		return authorities;
 	}
 
