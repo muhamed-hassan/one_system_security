@@ -1,11 +1,11 @@
-package app.web.validators;
+package app.web.controllers.validators;
 
 import java.util.LinkedHashMap;
 
 import org.springframework.stereotype.Component;
 
-import app.web.error_handler.WebValidationException;
-import app.web.models.NewUserModel;
+import app.web.controllers.error_handler.WebValidationException;
+import app.web.controllers.models.NewUserModel;
 
 @Component
 public class UserValidator {
@@ -32,51 +32,51 @@ public class UserValidator {
 	
 	public void validateNewUserModel(NewUserModel newUserModel) { 
 		
-		LinkedHashMap<String, String> errorInformation = new LinkedHashMap<String, String>();
+		LinkedHashMap<String, String> errors = new LinkedHashMap<String, String>(0);
 		
 		String name = newUserModel.getName();
 		if (name == null || name.isEmpty()) {			
-			errorInformation.put(nameField, nameFieldIsRequiredMsg);			
+			errors.put(nameField, nameFieldIsRequiredMsg);			
 		} else {			
 			name = name.trim();
 			if (!name.matches(nameFieldValidationRegex)) {
-				errorInformation.put(nameField, nameFieldIsInvalidMsg);
+				errors.put(nameField, nameFieldIsInvalidMsg);
 			}			
 		}
 		
 		String password = newUserModel.getPassword();
 		if (password == null || password.isEmpty()) {			
-			errorInformation.put(passwordField, passwordFieldIsRequiredMsg);			
+			errors.put(passwordField, passwordFieldIsRequiredMsg);			
 		} else {			
 			password = password.trim();
 			if (!password.matches(passwordFieldValidationRegex)) {
-				errorInformation.put(passwordField, passwordFieldIsInvalidMsg);
+				errors.put(passwordField, passwordFieldIsInvalidMsg);
 			}			
 		}
 		
 		String mobile = newUserModel.getMobile();
 		if (mobile == null || mobile.isEmpty()) {			
-			errorInformation.put(mobileField, mobileFieldIsRequiredMsg);			
+			errors.put(mobileField, mobileFieldIsRequiredMsg);			
 		} else {			
 			mobile = mobile.trim();
 			if (!mobile.matches(mobileFieldValidationRegex)) {
-				errorInformation.put(mobileField, mobileFieldIsInvalidMsg);
+				errors.put(mobileField, mobileFieldIsInvalidMsg);
 			}			
 		}
 		
 		String email = newUserModel.getEmail();
 		if (email == null || email.isEmpty()) {			
-			errorInformation.put(emailField, emailFieldIsRequiredMsg);			
+			errors.put(emailField, emailFieldIsRequiredMsg);			
 		} else {			
 			email = email.trim();
 			if (!email.matches(emailFieldValidationRegex)) {
-				errorInformation.put(emailField, emailFieldIsInvalidMsg);
+				errors.put(emailField, emailFieldIsInvalidMsg);
 			}			
 		}
 		
-		if (!errorInformation.isEmpty()) {			
+		if (!errors.isEmpty()) {			
 			WebValidationException webValidationException = new WebValidationException();
-			webValidationException.setErrorInformation(errorInformation);
+			webValidationException.setErrors(errors);
 			throw webValidationException;
 		}
 	}

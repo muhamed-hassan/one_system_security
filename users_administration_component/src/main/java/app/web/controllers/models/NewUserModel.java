@@ -1,5 +1,8 @@
-package app.web.models;
+package app.web.controllers.models;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+@JsonPropertyOrder({ "name", "password", "mobile", "email", "systemActorId" })
 public class NewUserModel {
 	
 	private String name;

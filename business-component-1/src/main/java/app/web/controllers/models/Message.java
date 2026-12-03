@@ -1,4 +1,4 @@
-package app.web.models;
+package app.web.controllers.models;
 
 public class Message {
 

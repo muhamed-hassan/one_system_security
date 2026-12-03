@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-import app.web.models.Message;
+import app.web.controllers.models.Message;
 
 @RestController
 @RequestMapping("business-component-2/resources")

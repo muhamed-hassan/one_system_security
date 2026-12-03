@@ -1,14 +1,14 @@
-package app.web.transformers;
+package app.web.controllers.transformers;
 
 import org.springframework.stereotype.Component;
 
 import app.persistence.entities.User;
-import app.web.models.NewUserModel;
+import app.web.controllers.models.NewUserModel;
 
 @Component
 public class UserTransformer {
 	
-	public User toUser(NewUserModel newUserModel) {
+	public User toUserEntity(NewUserModel newUserModel) {
 		
 		User user = new User();		
 		user.setName(newUserModel.getName());

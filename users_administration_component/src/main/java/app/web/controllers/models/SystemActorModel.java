@@ -1,7 +1,10 @@
-package app.web.models;
+package app.web.controllers.models;
 
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+@JsonPropertyOrder({ "id", "type" })
 public class SystemActorModel {
 
 	private int id;

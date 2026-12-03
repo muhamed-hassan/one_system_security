@@ -1,7 +1,6 @@
 package app.web.controllers;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -12,8 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import app.domain.SystemActorService;
 import app.persistence.entities.SystemActor;
-import app.web.models.SystemActorModel;
-import app.web.transformers.SystemActorTransformer;
+import app.web.controllers.models.SystemActorModel;
+import app.web.controllers.transformers.SystemActorTransformer;
 
 @RestController
 @RequestMapping("system-actor")
@@ -26,13 +25,13 @@ public class SystemActorController {
 	private SystemActorTransformer systemActorTransformer;
 	
 	@RequestMapping(method = RequestMethod.GET)
-	public ResponseEntity<LinkedHashSet<SystemActorModel>> getSystemActorModels() {
+	public ResponseEntity<ArrayList<SystemActorModel>> getSystemActorModels() {
 		
 		ArrayList<SystemActor> systemActors = systemActorService.getAll();
 		
-		LinkedHashSet<SystemActorModel> systemActorModels = systemActorTransformer.toSystemActorModels(systemActors);		
+		ArrayList<SystemActorModel> systemActorModels = systemActorTransformer.toSystemActorModels(systemActors);		
 		
-		return new ResponseEntity<LinkedHashSet<SystemActorModel>>(systemActorModels, HttpStatus.OK);
+		return new ResponseEntity<ArrayList<SystemActorModel>>(systemActorModels, HttpStatus.OK);
 	}
 
 }

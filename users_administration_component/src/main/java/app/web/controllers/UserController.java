@@ -10,9 +10,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import app.domain.UserService;
 import app.persistence.entities.User;
-import app.web.models.NewUserModel;
-import app.web.transformers.UserTransformer;
-import app.web.validators.UserValidator;
+import app.web.controllers.models.NewUserModel;
+import app.web.controllers.transformers.UserTransformer;
+import app.web.controllers.validators.UserValidator;
 
 @RestController
 @RequestMapping("users")
@@ -32,7 +32,7 @@ public class UserController {
 		
 		userValidator.validateNewUserModel(newUserModel);
 		
-		User user = userTransformer.toUser(newUserModel);
+		User user = userTransformer.toUserEntity(newUserModel);
 		
 		userService.register(newUserModel.getSystemActorId(), user);		
 				
