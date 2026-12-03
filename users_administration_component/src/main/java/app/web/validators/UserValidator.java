@@ -1,6 +1,6 @@
 package app.web.validators;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 import org.springframework.stereotype.Component;
 
@@ -32,7 +32,7 @@ public class UserValidator {
 	
 	public void validateNewUserModel(NewUserModel newUserModel) { 
 		
-		HashMap<String, String> errorInformation = new HashMap<String, String>();
+		LinkedHashMap<String, String> errorInformation = new LinkedHashMap<String, String>();
 		
 		String name = newUserModel.getName();
 		if (name == null || name.isEmpty()) {			

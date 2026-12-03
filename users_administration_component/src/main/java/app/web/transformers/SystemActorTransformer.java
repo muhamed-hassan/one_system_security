@@ -1,7 +1,7 @@
 package app.web.transformers;
 
-import java.util.HashSet;
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.ArrayList;
 
 import org.springframework.stereotype.Component;
 
@@ -11,9 +11,9 @@ import app.web.models.SystemActorModel;
 @Component
 public class SystemActorTransformer {
 	
-	public HashSet<SystemActorModel> toSystemActorModels(List<SystemActor> systemActors) {
+	public LinkedHashSet<SystemActorModel> toSystemActorModels(ArrayList<SystemActor> systemActors) {
 		
-		HashSet<SystemActorModel> systemActorModels = new HashSet<SystemActorModel>();
+		LinkedHashSet<SystemActorModel> systemActorModels = new LinkedHashSet<SystemActorModel>();
 		for (int cursor = 0; cursor < systemActors.size(); cursor++) {
 			
 			SystemActor currentElement = systemActors.get(cursor);

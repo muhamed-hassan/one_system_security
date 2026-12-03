@@ -1,6 +1,6 @@
 package app.persistence.repositories;
 
-import java.util.List;
+import java.util.ArrayList;
 
 import javax.persistence.NoResultException;
 
@@ -32,13 +32,14 @@ public class SystemActorRepository extends BaseRepository {
 		return systemActor;
 	}
 	
-	public List<SystemActor> findAll() {
+	public ArrayList<SystemActor> findAll() {
 		
 		String query = "SELECT systemActor " + 
 					   "FROM   SystemActor systemActor";
 
-		List<SystemActor> systemActors = entityManager.createQuery(query, SystemActor.class)
-														.getResultList();
+		ArrayList<SystemActor> systemActors = (ArrayList<SystemActor>) entityManager
+													.createQuery(query, SystemActor.class)
+													.getResultList();
 	
 		return systemActors;
 	}

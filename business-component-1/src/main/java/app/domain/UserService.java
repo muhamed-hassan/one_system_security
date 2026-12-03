@@ -1,6 +1,6 @@
 package app.domain;
 
-import java.util.List;
+import java.util.ArrayList;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -33,7 +33,7 @@ public class UserService implements UserDetailsService {
 		
 		User user = userRepository.findByUsername(username);
 		
-		List<CustomGrantedAuthority> authorities = customGrantedAuthorityRepository.findAll(user.getSystemActor().getId());
+		ArrayList<CustomGrantedAuthority> authorities = customGrantedAuthorityRepository.findAll(user.getSystemActor().getId());
 		user.setAuthorities(authorities);
 		
 		return user;

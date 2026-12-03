@@ -1,16 +1,16 @@
 package app.web.error_handler;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 public class WebValidationException extends RuntimeException {
 
-	private HashMap<String, String> errorInformation;
+	private LinkedHashMap<String, String> errorInformation;
 	
-	public HashMap<String, String> getErrorInformation() {
+	public LinkedHashMap<String, String> getErrorInformation() {
 		return errorInformation;
 	}
 
-	public void setErrorInformation(HashMap<String, String> errorInformation) {
+	public void setErrorInformation(LinkedHashMap<String, String> errorInformation) {
 		this.errorInformation = errorInformation;
 	}
 	

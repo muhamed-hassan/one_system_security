@@ -1,6 +1,6 @@
 package app.domain;
 
-import java.util.List;
+import java.util.ArrayList;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,10 +14,9 @@ public class SystemActorService {
 	@Autowired
 	private SystemActorRepository systemActorRepository;
 	
-	public List<SystemActor> getAll() {
+	public ArrayList<SystemActor> getAll() {
 		
-		List<SystemActor> systemActors = systemActorRepository.findAll();
-		
+		ArrayList<SystemActor> systemActors = systemActorRepository.findAll();		
 		return systemActors;
 	}
 

@@ -16,7 +16,7 @@ import app.persistence.entities.SystemSecurityConfiguration;
 
 @Configuration
 @EnableWebSecurity
-public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
+public class SecurityConfigurations extends WebSecurityConfigurerAdapter {
 	
 	@Autowired
     private UserService userService;

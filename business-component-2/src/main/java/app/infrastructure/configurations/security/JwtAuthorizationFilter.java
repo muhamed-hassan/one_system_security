@@ -3,7 +3,6 @@ package app.infrastructure.configurations.security;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
 
 import javax.servlet.FilterChain;
 import javax.servlet.ServletException;
@@ -42,7 +41,7 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
 			                                .parseClaimsJws(token);
             
             String username = parsedToken.getBody().getSubject();         
-            List<String> roles = (List<String>) parsedToken.getBody().get("rol");
+            ArrayList<String> roles = (ArrayList<String>) parsedToken.getBody().get("rol");
             
             ArrayList<SimpleGrantedAuthority> authorities = new ArrayList<SimpleGrantedAuthority>();
             Iterator<String> iterator = roles.iterator();	
