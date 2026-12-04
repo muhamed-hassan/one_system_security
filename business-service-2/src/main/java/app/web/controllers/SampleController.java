@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import app.web.controllers.models.Message;
 
 @RestController
-@RequestMapping("business-component-2/resources")
+@RequestMapping("business-service-2/resources")
 public class SampleController {
 	
 	@PreAuthorize("hasRole('user_a')")
@@ -20,10 +20,10 @@ public class SampleController {
 	public ResponseEntity<ArrayList<Message>> getList() {
 		
 		Message message1 = new Message();
-		message1.setBody("sample text from business-component-2 - xx0");
+		message1.setBody("sample text from business-service-2 - xx0");
 		
 		Message message2 = new Message();
-		message2.setBody("sample text from business-component-2 - xx1");
+		message2.setBody("sample text from business-service-2 - xx1");
 		
 		ArrayList<Message> responseBody = new ArrayList<Message>();
 		responseBody.add(message1);

@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import app.web.controllers.models.Message;
 
 @RestController
-@RequestMapping("business-component-1/resources")
+@RequestMapping("business-service-1/resources")
 public class SampleController {
 
 	@PreAuthorize("hasRole('user_a')")
@@ -27,7 +27,7 @@ public class SampleController {
 	public ResponseEntity<Message> get() {
 		
 		Message message = new Message();
-		message.setBody(SecurityContextHolder.getContext().getAuthentication().getName() + " || business-component-1");	
+		message.setBody(SecurityContextHolder.getContext().getAuthentication().getName() + " || business-service-1");	
 		return new ResponseEntity<Message>(message, HttpStatus.OK);
 	}
 	

@@ -15,7 +15,7 @@ import app.web.controllers.models.SystemActorModel;
 import app.web.controllers.transformers.SystemActorTransformer;
 
 @RestController
-@RequestMapping("system-actor")
+@RequestMapping("system-actors")
 public class SystemActorController {
 	
 	@Autowired
