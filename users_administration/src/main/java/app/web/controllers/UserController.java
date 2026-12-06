@@ -30,7 +30,7 @@ public class UserController {
 	@RequestMapping(method = RequestMethod.POST)
 	public ResponseEntity<Object> register(@RequestBody UserCreateModel newUserModel) {
 		
-		userValidator.validateNewUserModel(newUserModel);
+		userValidator.validateUserCreateModel(newUserModel);
 		
 		User user = userTransformer.toEntity(newUserModel);
 		

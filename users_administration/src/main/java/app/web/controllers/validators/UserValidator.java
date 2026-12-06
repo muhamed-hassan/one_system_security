@@ -9,9 +9,9 @@ import app.web.controllers.models.UserCreateModel;
 @Component
 public class UserValidator extends WebValidator {
 	
-	public void validateNewUserModel(UserCreateModel newUserModel) {
+	public void validateUserCreateModel(UserCreateModel userCreateModel) {
 		
-		LinkedHashMap<String, String> errors = initializeModelValidation(newUserModel);
+		LinkedHashMap<String, String> errors = initializeModelValidation(userCreateModel);
 		
 		finalizeValidation(errors);
 	}
