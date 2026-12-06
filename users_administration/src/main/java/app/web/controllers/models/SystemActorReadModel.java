@@ -5,7 +5,7 @@ import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 @JsonPropertyOrder({ "id", "type" })
-public class SystemActorModel {
+public class SystemActorReadModel {
 
 	private int id;
 
@@ -43,7 +43,7 @@ public class SystemActorModel {
 		if (getClass() != object.getClass()) {
 			return false;
 		}
-		SystemActorModel other = (SystemActorModel) object;
+		SystemActorReadModel other = (SystemActorReadModel) object;
 		return id == other.getId();
 	}
 

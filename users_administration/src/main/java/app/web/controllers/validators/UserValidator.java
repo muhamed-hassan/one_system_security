@@ -4,81 +4,16 @@ import java.util.LinkedHashMap;
 
 import org.springframework.stereotype.Component;
 
-import app.web.controllers.error_handler.WebValidationException;
-import app.web.controllers.models.NewUserModel;
+import app.web.controllers.models.UserCreateModel;
 
 @Component
-public class UserValidator {
+public class UserValidator extends WebValidator {
 	
-	private String nameField = "name";
-	private String nameFieldIsRequiredMsg = "Name is required.";
-	private String nameFieldValidationRegex = "[a-zA-Z\\ ]{5,100}";
-	private String nameFieldIsInvalidMsg = "Name contains invalid characters and shall contain letters only with maximum of 100.";
-
-	private String passwordField = "password";
-	private String passwordFieldIsRequiredMsg = "Password is required.";
-	private String passwordFieldValidationRegex = "[a-zA-Z0-9]{8,}";
-	private String passwordFieldIsInvalidMsg = "Password should be a mixture of at least 8 characters made of lower/upper case letters and digits.";
-	
-	private String mobileField = "mobile";
-	private String mobileFieldIsRequiredMsg = "Mobile is required.";
-	private String mobileFieldValidationRegex = "(07)[0-9]{9}";
-	private String mobileFieldIsInvalidMsg = "Mobile contains invalid characters and shall be in this form 07123456789.";
-	
-	private String emailField = "email";
-	private String emailFieldIsRequiredMsg = "Email is required.";
-	private String emailFieldValidationRegex = "[a-zA-Z0-9_\\.]+(\\@)[a-zA-Z0-9]+(\\.)[a-zA-Z]+";
-	private String emailFieldIsInvalidMsg = "Email format is invalid.";
-	
-	public void validateNewUserModel(NewUserModel newUserModel) { 
+	public void validateNewUserModel(UserCreateModel newUserModel) {
 		
-		LinkedHashMap<String, String> errors = new LinkedHashMap<String, String>(0);
+		LinkedHashMap<String, String> errors = initializeModelValidation(newUserModel);
 		
-		String name = newUserModel.getName();
-		if (name == null || name.isEmpty()) {			
-			errors.put(nameField, nameFieldIsRequiredMsg);			
-		} else {			
-			name = name.trim();
-			if (!name.matches(nameFieldValidationRegex)) {
-				errors.put(nameField, nameFieldIsInvalidMsg);
-			}			
-		}
-		
-		String password = newUserModel.getPassword();
-		if (password == null || password.isEmpty()) {			
-			errors.put(passwordField, passwordFieldIsRequiredMsg);			
-		} else {			
-			password = password.trim();
-			if (!password.matches(passwordFieldValidationRegex)) {
-				errors.put(passwordField, passwordFieldIsInvalidMsg);
-			}			
-		}
-		
-		String mobile = newUserModel.getMobile();
-		if (mobile == null || mobile.isEmpty()) {			
-			errors.put(mobileField, mobileFieldIsRequiredMsg);			
-		} else {			
-			mobile = mobile.trim();
-			if (!mobile.matches(mobileFieldValidationRegex)) {
-				errors.put(mobileField, mobileFieldIsInvalidMsg);
-			}			
-		}
-		
-		String email = newUserModel.getEmail();
-		if (email == null || email.isEmpty()) {			
-			errors.put(emailField, emailFieldIsRequiredMsg);			
-		} else {			
-			email = email.trim();
-			if (!email.matches(emailFieldValidationRegex)) {
-				errors.put(emailField, emailFieldIsInvalidMsg);
-			}			
-		}
-		
-		if (!errors.isEmpty()) {			
-			WebValidationException webValidationException = new WebValidationException();
-			webValidationException.setErrors(errors);
-			throw webValidationException;
-		}
+		finalizeValidation(errors);
 	}
-
+	
 }

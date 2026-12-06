@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import app.domain.SystemActorService;
 import app.persistence.entities.SystemActor;
-import app.web.controllers.models.SystemActorModel;
+import app.web.controllers.models.SystemActorReadModel;
 import app.web.controllers.transformers.SystemActorTransformer;
 
 @RestController
@@ -25,13 +25,13 @@ public class SystemActorController {
 	private SystemActorTransformer systemActorTransformer;
 	
 	@RequestMapping(method = RequestMethod.GET)
-	public ResponseEntity<ArrayList<SystemActorModel>> getSystemActorModels() {
+	public ResponseEntity<ArrayList<SystemActorReadModel>> getSystemActorModels() {
 		
 		ArrayList<SystemActor> systemActors = systemActorService.getAll();
 		
-		ArrayList<SystemActorModel> systemActorModels = systemActorTransformer.toSystemActorModels(systemActors);		
+		ArrayList<SystemActorReadModel> systemActorModels = systemActorTransformer.toModels(systemActors);		
 		
-		return new ResponseEntity<ArrayList<SystemActorModel>>(systemActorModels, HttpStatus.OK);
+		return new ResponseEntity<ArrayList<SystemActorReadModel>>(systemActorModels, HttpStatus.OK);
 	}
 
 }

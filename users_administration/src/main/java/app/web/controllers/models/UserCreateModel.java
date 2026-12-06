@@ -3,7 +3,7 @@ package app.web.controllers.models;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 @JsonPropertyOrder({ "name", "password", "mobile", "email", "systemActorId" })
-public class NewUserModel {
+public class UserCreateModel {
 	
 	private String name;
 	
