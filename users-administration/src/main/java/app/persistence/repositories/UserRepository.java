@@ -12,10 +12,10 @@ public class UserRepository extends BaseRepository<User> {
 		
 		String countQuery = "SELECT COUNT(*) " + 
 							"FROM   User user " +
-							"WHERE  user.username LIKE :usernameParam%";
+							"WHERE  user.username LIKE :usernameParam";
 
 		long totalElements = entityManager.createQuery(countQuery, Long.class)
-											.setParameter("usernameParam", username)
+											.setParameter("usernameParam", username + "%")
 											.getSingleResult();		
 		return totalElements;
 	}

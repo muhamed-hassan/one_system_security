@@ -27,7 +27,11 @@ public class UserService {
 		
 		String username = (user.getName().replaceAll("\\ ", "_")).toLowerCase();
 		long countOfExistedUsernames = userRepository.getCountOfUsername(username);
-		user.setUsername(username + "_" + (countOfExistedUsernames + 1));	
+		if (countOfExistedUsernames > 0) {
+			user.setUsername(username + "-" + countOfExistedUsernames);
+		} else {
+			user.setUsername(username);
+		}
 		
 		user.setPassword(passwordEncoder.encode(user.getPassword()));
 		

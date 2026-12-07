@@ -28,13 +28,13 @@ public class UserController {
 	private UserTransformer userTransformer;
 	
 	@RequestMapping(method = RequestMethod.POST)
-	public ResponseEntity<Object> register(@RequestBody UserCreateModel newUserModel) {
+	public ResponseEntity<Object> register(@RequestBody UserCreateModel userCreateModel) {
 		
-		userValidator.validateUserCreateModel(newUserModel);
+		userValidator.validateUserCreateModel(userCreateModel);
 		
-		User user = userTransformer.toEntity(newUserModel);
+		User user = userTransformer.toEntity(userCreateModel);
 		
-		userService.register(newUserModel.getSystemActorId(), user);		
+		userService.register(userCreateModel.getSystemActorId(), user);		
 				
 		return new ResponseEntity<Object>(HttpStatus.CREATED);
 	}
