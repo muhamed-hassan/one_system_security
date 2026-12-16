@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @ControllerAdvice
-public class RestErrorHandler {
+public class WebErrorHandler {
 		
 	@ExceptionHandler
     public ResponseEntity<LinkedHashMap<String, String>> handleWebValidationException(WebValidationException exception) {
