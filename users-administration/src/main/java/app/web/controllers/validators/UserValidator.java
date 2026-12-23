@@ -1,4 +1,4 @@
-package app.web.controllers.web_validators;
+package app.web.controllers.validators;
 
 import java.util.LinkedHashMap;
 
@@ -9,7 +9,7 @@ import app.web.controllers.models.UserCreateModel;
 @Component
 public class UserValidator extends WebValidator {
 	
-	public void validateUserCreateModel(UserCreateModel userCreateModel) {
+	public void validate(UserCreateModel userCreateModel) {
 		
 		LinkedHashMap<String, String> errors = initializeModelValidation(userCreateModel);
 		

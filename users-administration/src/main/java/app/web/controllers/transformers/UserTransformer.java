@@ -10,12 +10,11 @@ public class UserTransformer extends WebTransformer<User, UserCreateModel> {
 	
 	public User toEntity(UserCreateModel userCreateModel) {
 		
-		User user = new User();		
+		User user = super.toEntity(userCreateModel);	
 		user.setName(userCreateModel.getName());
 		user.setPassword(userCreateModel.getPassword());
 		user.setEmail(userCreateModel.getEmail());
-		user.setMobile(userCreateModel.getMobile());		
-		
+		user.setMobile(userCreateModel.getMobile());				
 		return user;
 	}
 

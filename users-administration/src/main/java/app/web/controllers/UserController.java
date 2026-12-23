@@ -12,7 +12,7 @@ import app.domain.UserService;
 import app.persistence.entities.User;
 import app.web.controllers.models.UserCreateModel;
 import app.web.controllers.transformers.UserTransformer;
-import app.web.controllers.web_validators.UserValidator;
+import app.web.controllers.validators.UserValidator;
 
 @RestController
 @RequestMapping("users")
@@ -30,7 +30,7 @@ public class UserController {
 	@RequestMapping(method = RequestMethod.POST)
 	public ResponseEntity<Object> register(@RequestBody UserCreateModel userCreateModel) {
 		
-		userValidator.validateUserCreateModel(userCreateModel);
+		userValidator.validate(userCreateModel);
 		
 		User user = userTransformer.toEntity(userCreateModel);
 		
