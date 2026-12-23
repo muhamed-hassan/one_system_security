@@ -1,8 +1,8 @@
-package app.persistence.repositories.web_validation_system;
+package app.persistence.repositories.web_validators;
 
 import org.springframework.stereotype.Repository;
 
-import app.persistence.entities.web_validation_system.Validator;
+import app.persistence.entities.web_validators.Validator;
 import lib.persistence.repositories.BaseRepository;
 
 @Repository

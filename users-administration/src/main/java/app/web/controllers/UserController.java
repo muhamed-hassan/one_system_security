@@ -12,7 +12,7 @@ import app.domain.UserService;
 import app.persistence.entities.User;
 import app.web.controllers.models.UserCreateModel;
 import app.web.controllers.transformers.UserTransformer;
-import app.web.controllers.web_validation_system.UserValidator;
+import app.web.controllers.web_validators.UserValidator;
 
 @RestController
 @RequestMapping("users")
