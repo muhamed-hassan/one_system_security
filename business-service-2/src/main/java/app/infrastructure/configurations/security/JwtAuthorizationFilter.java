@@ -24,6 +24,7 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
 	private SystemSecurityConfiguration systemSecurityConfiguration;
     
     public void setSystemSecurityConfiguration(SystemSecurityConfiguration systemSecurityConfiguration) {
+    	
 		this.systemSecurityConfiguration = systemSecurityConfiguration;
 	}
     

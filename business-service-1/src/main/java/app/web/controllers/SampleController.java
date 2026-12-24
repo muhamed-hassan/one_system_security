@@ -27,7 +27,8 @@ public class SampleController {
 	public ResponseEntity<Message> get() {
 		
 		Message message = new Message();
-		message.setBody(SecurityContextHolder.getContext().getAuthentication().getName() + " || business-service-1");	
+		message.setBody(SecurityContextHolder.getContext().getAuthentication().getName() + " || business-service-1");
+		
 		return new ResponseEntity<Message>(message, HttpStatus.OK);
 	}
 	
