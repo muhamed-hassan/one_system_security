@@ -12,13 +12,15 @@ public class CustomGrantedAuthorityRepository extends BaseRepository<CustomGrant
 	
 	public ArrayList<CustomGrantedAuthority> findAllBySystemActorId(int systemActorId) {
 		
+		String idParam = "idParam";
+		
 		String query = "SELECT customGrantedAuthority " + 
 					   "FROM   CustomGrantedAuthority customGrantedAuthority " +
-					   "WHERE  customGrantedAuthority.systemActor.id = :idParam";
+					   "WHERE  customGrantedAuthority.systemActor.id = :" + idParam;
 	
 		ArrayList<CustomGrantedAuthority> authorities = (ArrayList<CustomGrantedAuthority>) entityManager
 																.createQuery(query, CustomGrantedAuthority.class)
-																.setParameter("idParam", systemActorId)
+																.setParameter(idParam, systemActorId)
 																.getResultList();		
 		return authorities;
 	}

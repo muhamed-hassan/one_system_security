@@ -13,15 +13,17 @@ public class UserRepository extends BaseRepository<User> {
 	
 	public User findByUsername(String username) {
 		
+		String usernameParam = "usernameParam";
+		
 		String query = "SELECT user " + 
 					   "FROM   User user " +
-					   "WHERE  user.username = :usernameParam";
+					   "WHERE  user.username = :" + usernameParam;
 	
 		User user;
 		try {
 			
 			user = entityManager.createQuery(query, User.class)
-								.setParameter("usernameParam", username)
+								.setParameter(usernameParam, username)
 								.getSingleResult();
 			
 		} catch (NoResultException e) {

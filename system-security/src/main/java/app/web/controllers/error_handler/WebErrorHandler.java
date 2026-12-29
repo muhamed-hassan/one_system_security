@@ -7,9 +7,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+import lib.web.controllers.error_handler.WebValidationException;
+
 @ControllerAdvice
 public class WebErrorHandler {
-		
+	
 	@ExceptionHandler
     public ResponseEntity<LinkedHashMap<String, String>> handleWebValidationException(WebValidationException exception) {
 				

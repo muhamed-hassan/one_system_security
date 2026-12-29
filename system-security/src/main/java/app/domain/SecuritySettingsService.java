@@ -27,7 +27,7 @@ public class SecuritySettingsService {
 	
 	public SystemSecurityConfiguration getSystemSecurityConfiguration() {
 		
-		SystemSecurityConfiguration systemSecurityConfiguration = systemSecurityConfigurationRepository.findById(1);		
+		SystemSecurityConfiguration systemSecurityConfiguration = systemSecurityConfigurationRepository.findById(1);
 		return systemSecurityConfiguration;
 	}
 	

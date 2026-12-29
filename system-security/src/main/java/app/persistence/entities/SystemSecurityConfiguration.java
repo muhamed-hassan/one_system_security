@@ -50,7 +50,7 @@ public class SystemSecurityConfiguration {
 	public void setJwtExpiration(int jwtExpiration) {
 		this.jwtExpiration = jwtExpiration;
 	}
-
+	
 	public String getAuthenticationPath() {
 		return authenticationPath;
 	}
@@ -65,6 +65,6 @@ public class SystemSecurityConfiguration {
 
 	public void setAutomatedSystemName(String automatedSystemName) {
 		this.automatedSystemName = automatedSystemName;
-	}	
+	}
 	
 }

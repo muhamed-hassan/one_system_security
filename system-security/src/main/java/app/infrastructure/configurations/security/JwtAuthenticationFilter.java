@@ -2,6 +2,7 @@ package app.infrastructure.configurations.security;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
@@ -12,6 +13,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -20,6 +22,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import app.persistence.entities.CustomGrantedAuthority;
 import app.persistence.entities.SystemSecurityConfiguration;
@@ -33,14 +36,14 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
 	
 	private AuthenticationManager authenticationManager;
 	
-	private AuthenticationResponseHandler authenticationResponseHandler;
-		    
-    public JwtAuthenticationFilter(SystemSecurityConfiguration systemSecurityConfiguration, AuthenticationManager authenticationManager, 
-									AuthenticationResponseHandler authenticationResponseHandler) {
+	private ObjectMapper objectMapper;
+		
+	public JwtAuthenticationFilter(SystemSecurityConfiguration systemSecurityConfiguration, AuthenticationManager authenticationManager,
+			ObjectMapper objectMapper) {
     	
         this.systemSecurityConfiguration = systemSecurityConfiguration;
     	this.authenticationManager = authenticationManager;
-    	this.authenticationResponseHandler = authenticationResponseHandler;
+    	this.objectMapper = objectMapper;
         setFilterProcessesUrl(systemSecurityConfiguration.getAuthenticationPath());
     }
 
@@ -96,7 +99,16 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
     											AuthenticationException authenticationException) 
     				throws IOException {
     	
-    	authenticationResponseHandler.refuseRequest(response, HttpStatus.BAD_REQUEST.value(), "Invalid credentials");
+    	//authenticationResponseHandler.refuseRequest(response, HttpStatus.BAD_REQUEST.value(), "Invalid credentials");
+    	response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        response.setStatus(HttpStatus.BAD_REQUEST.value());
+        PrintWriter writer = response.getWriter();
+        
+        ObjectNode errorMessage = objectMapper.createObjectNode();
+        errorMessage.put("message", "Invalid credentials");        
+        
+        writer.write(objectMapper.writeValueAsString(errorMessage));
+        writer.flush();
     }
     
 }

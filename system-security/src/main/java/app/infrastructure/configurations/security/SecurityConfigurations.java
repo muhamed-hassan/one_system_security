@@ -1,5 +1,7 @@
 package app.infrastructure.configurations.security;
 
+import java.util.ArrayList;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
@@ -8,7 +10,10 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import app.domain.AuthenticationService;
+import app.domain.AuthorizationService;
 import app.domain.SecuritySettingsService;
 import app.persistence.entities.SystemSecurityConfiguration;
 
@@ -20,13 +25,16 @@ public class SecurityConfigurations extends WebSecurityConfigurerAdapter {
 	private AuthenticationService authenticationService;
 	
 	@Autowired
+	private AuthorizationService authorizationService;
+	
+	@Autowired
 	private SecuritySettingsService securitySettingsService;
 	
 	@Autowired
-	private AuthenticationResponseHandler authenticationResponseHandler;
+	private PasswordEncoder passwordEncoder;
 	
 	@Autowired
-	private PasswordEncoder passwordEncoder;
+	private ObjectMapper objectMapper;
 	
 	@Override
     protected void configure(HttpSecurity http) 
@@ -34,13 +42,16 @@ public class SecurityConfigurations extends WebSecurityConfigurerAdapter {
 		
 		SystemSecurityConfiguration systemSecurityConfiguration = securitySettingsService.getSystemSecurityConfiguration();
 		
-		JwtAuthenticationFilter jwtAuthenticationFilter = 
-				new JwtAuthenticationFilter(systemSecurityConfiguration, authenticationManager(), authenticationResponseHandler);
+		ArrayList<String> unsecuredPaths = authorizationService.getUnsecuredPaths();
+		unsecuredPaths.add(systemSecurityConfiguration.getAuthenticationPath());		
+		String[] arrayOfUnsecuredPaths = unsecuredPaths.toArray(new String[unsecuredPaths.size()]);
 		
-		// TODO: extract the excluded paths from security into db
+		JwtAuthenticationFilter jwtAuthenticationFilter = 
+				new JwtAuthenticationFilter(systemSecurityConfiguration, authenticationManager(), objectMapper);
+		
         http.csrf().disable()
         	.authorizeRequests()
-            .antMatchers(systemSecurityConfiguration.getAuthenticationPath(), "/system-actors", "/users").permitAll()
+            .antMatchers(arrayOfUnsecuredPaths).permitAll()
             .and()
             .addFilter(jwtAuthenticationFilter)
             .exceptionHandling();

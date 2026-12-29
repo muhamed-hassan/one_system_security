@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import org.springframework.stereotype.Component;
 
 import app.web.controllers.models.UserCreateModel;
+import lib.web.controllers.validators.WebValidator;
 
 @Component
 public class UserValidator extends WebValidator {

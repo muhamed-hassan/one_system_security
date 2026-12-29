@@ -13,27 +13,31 @@ public class UserRepository extends BaseRepository<User> {
 	
 	public long getCountOfUsername(String username) {
 		
+		String usernameParam = "usernameParam";
+		
 		String countQuery = "SELECT COUNT(*) " + 
 							"FROM   User user " +
-							"WHERE  user.username LIKE :usernameParam";
+							"WHERE  user.username LIKE :" + usernameParam;
 
 		long totalElements = entityManager.createQuery(countQuery, Long.class)
-											.setParameter("usernameParam", username + "%")
+											.setParameter(usernameParam, username + "%")
 											.getSingleResult();		
 		return totalElements;
 	}
 
 	public User findByUsername(String username) {
 		
+		String usernameParam = "usernameParam";
+		
 		String query = "SELECT user " + 
 					   "FROM   User user " +
-					   "WHERE  user.username = :usernameParam";
+					   "WHERE  user.username = :" + usernameParam;
 	
 		User user;
 		try {
 			
 			user = entityManager.createQuery(query, User.class)
-								.setParameter("usernameParam", username)
+								.setParameter(usernameParam, username)
 								.getSingleResult();
 			
 		} catch (NoResultException e) {
