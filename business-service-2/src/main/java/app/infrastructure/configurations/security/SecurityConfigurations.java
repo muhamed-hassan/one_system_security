@@ -1,5 +1,7 @@
 package app.infrastructure.configurations.security;
 
+import java.util.ArrayList;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
@@ -10,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 
 import app.domain.AuthenticationService;
+import app.domain.AuthorizationService;
 import app.domain.SecuritySettingsService;
 import app.persistence.entities.SystemSecurityConfiguration;
 
@@ -18,10 +21,13 @@ import app.persistence.entities.SystemSecurityConfiguration;
 public class SecurityConfigurations extends WebSecurityConfigurerAdapter {
 	
 	@Autowired
-    private SecuritySettingsService securitySettingsService;
+	private AuthenticationService authenticationService;
 	
 	@Autowired
-	private AuthenticationService authenticationService;
+	private AuthorizationService authorizationService;
+	
+	@Autowired
+    private SecuritySettingsService securitySettingsService;
 		
 	@Autowired
 	private PasswordEncoder passwordEncoder;
@@ -35,9 +41,14 @@ public class SecurityConfigurations extends WebSecurityConfigurerAdapter {
 		JwtAuthorizationFilter jwtAuthorizationFilter = new JwtAuthorizationFilter();
 		jwtAuthorizationFilter.setSystemSecurityConfiguration(systemSecurityConfiguration);
 		
+		ArrayList<String> unsecuredPaths = authorizationService.getUnsecuredPaths();
+		unsecuredPaths.add(systemSecurityConfiguration.getAuthenticationPath());		
+		String[] arrayOfUnsecuredPaths = unsecuredPaths.toArray(new String[unsecuredPaths.size()]);
+		
         http.csrf().disable()
-    		.authorizeRequests()
-            .anyRequest().authenticated()
+    		.authorizeRequests()            
+    		.antMatchers(arrayOfUnsecuredPaths).permitAll()
+    		.anyRequest().authenticated()
             .and()
             .addFilterAfter(jwtAuthorizationFilter, BasicAuthenticationFilter.class);
     }

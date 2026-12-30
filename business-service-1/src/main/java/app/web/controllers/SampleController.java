@@ -46,4 +46,13 @@ public class SampleController {
 		return new ResponseEntity<Object>(HttpStatus.NO_CONTENT);
 	}
 	
+	@RequestMapping(method = RequestMethod.GET, value = "/dummy-path")
+	public ResponseEntity<Message> unsecuredPath() {
+		
+		Message message = new Message();
+		message.setBody("Unsecured path: Dummy message from business-service-1");
+		
+		return new ResponseEntity<Message>(message, HttpStatus.OK);
+	}
+	
 }

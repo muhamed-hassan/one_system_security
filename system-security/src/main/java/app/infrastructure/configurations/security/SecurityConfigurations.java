@@ -50,8 +50,9 @@ public class SecurityConfigurations extends WebSecurityConfigurerAdapter {
 				new JwtAuthenticationFilter(systemSecurityConfiguration, authenticationManager(), objectMapper);
 		
         http.csrf().disable()
-        	.authorizeRequests()
+        	.authorizeRequests()        	
             .antMatchers(arrayOfUnsecuredPaths).permitAll()
+            .anyRequest().authenticated()
             .and()
             .addFilter(jwtAuthenticationFilter)
             .exceptionHandling();
