@@ -14,7 +14,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import app.domain.AuthenticationService;
 import app.domain.AuthorizationService;
-import app.domain.SecuritySettingsService;
 import app.persistence.entities.SystemSecurityConfiguration;
 
 @Configuration
@@ -28,10 +27,10 @@ public class SecurityConfigurations extends WebSecurityConfigurerAdapter {
 	private AuthorizationService authorizationService;
 	
 	@Autowired
-	private SecuritySettingsService securitySettingsService;
+	private PasswordEncoder passwordEncoder;
 	
 	@Autowired
-	private PasswordEncoder passwordEncoder;
+	private SystemSecurityConfiguration systemSecurityConfiguration;
 	
 	@Autowired
 	private ObjectMapper objectMapper;
@@ -40,14 +39,14 @@ public class SecurityConfigurations extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity http) 
     		throws Exception {
 		
-		SystemSecurityConfiguration systemSecurityConfiguration = securitySettingsService.getSystemSecurityConfiguration();
-		
 		ArrayList<String> unsecuredPaths = authorizationService.getUnsecuredPaths();
 		unsecuredPaths.add(systemSecurityConfiguration.getAuthenticationPath());		
 		String[] arrayOfUnsecuredPaths = unsecuredPaths.toArray(new String[unsecuredPaths.size()]);
 		
 		JwtAuthenticationFilter jwtAuthenticationFilter = 
-				new JwtAuthenticationFilter(systemSecurityConfiguration, authenticationManager(), objectMapper);
+				new JwtAuthenticationFilter(systemSecurityConfiguration, objectMapper);
+		jwtAuthenticationFilter.setAuthenticationManager(authenticationManager());
+		jwtAuthenticationFilter.setFilterProcessesUrl(systemSecurityConfiguration.getAuthenticationPath());
 		
         http.csrf().disable()
         	.authorizeRequests()        	

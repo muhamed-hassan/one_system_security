@@ -11,9 +11,10 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import app.domain.AuthenticationService;
 import app.domain.AuthorizationService;
-import app.domain.SecuritySettingsService;
 import app.persistence.entities.SystemSecurityConfiguration;
 
 @Configuration
@@ -25,25 +26,25 @@ public class SecurityConfigurations extends WebSecurityConfigurerAdapter {
 	
 	@Autowired
 	private AuthorizationService authorizationService;
-	
-	@Autowired
-    private SecuritySettingsService securitySettingsService;
-		
+			
 	@Autowired
 	private PasswordEncoder passwordEncoder;
+	
+	@Autowired
+	private SystemSecurityConfiguration systemSecurityConfiguration;
+	
+	@Autowired
+	private ObjectMapper objectMapper;
 	
 	@Override
     protected void configure(HttpSecurity http) 
     		throws Exception {
-				
-		SystemSecurityConfiguration systemSecurityConfiguration = securitySettingsService.getSystemSecurityConfiguration();
-		
-		JwtAuthorizationFilter jwtAuthorizationFilter = new JwtAuthorizationFilter();
-		jwtAuthorizationFilter.setSystemSecurityConfiguration(systemSecurityConfiguration);
-		
+						
 		ArrayList<String> unsecuredPaths = authorizationService.getUnsecuredPaths();
 		unsecuredPaths.add(systemSecurityConfiguration.getAuthenticationPath());		
 		String[] arrayOfUnsecuredPaths = unsecuredPaths.toArray(new String[unsecuredPaths.size()]);
+		
+		JwtAuthorizationFilter jwtAuthorizationFilter = new JwtAuthorizationFilter(systemSecurityConfiguration, objectMapper);
 		
         http.csrf().disable()
     		.authorizeRequests()            

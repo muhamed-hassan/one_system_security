@@ -14,7 +14,6 @@ import javax.servlet.http.HttpServletResponse;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
@@ -22,7 +21,6 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import app.persistence.entities.CustomGrantedAuthority;
 import app.persistence.entities.SystemSecurityConfiguration;
@@ -34,37 +32,29 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
 	
 	private SystemSecurityConfiguration systemSecurityConfiguration;
 	
-	private AuthenticationManager authenticationManager;
-	
 	private ObjectMapper objectMapper;
 		
-	public JwtAuthenticationFilter(SystemSecurityConfiguration systemSecurityConfiguration, AuthenticationManager authenticationManager,
-			ObjectMapper objectMapper) {
+	public JwtAuthenticationFilter(SystemSecurityConfiguration systemSecurityConfiguration, ObjectMapper objectMapper) {
     	
         this.systemSecurityConfiguration = systemSecurityConfiguration;
-    	this.authenticationManager = authenticationManager;
     	this.objectMapper = objectMapper;
-        setFilterProcessesUrl(systemSecurityConfiguration.getAuthenticationPath());
     }
 
     @Override
     public Authentication attemptAuthentication(HttpServletRequest request, HttpServletResponse response) {
     	
-    	String username = null;
-        String password = null; 
+    	Credentials credentials = null; 
     	try {
     		
     		InputStream inputStream = request.getInputStream();
 			
-			ObjectMapper mapper = new ObjectMapper();
-			
-			Credentials credentials = mapper.readValue(inputStream, Credentials.class);			
-			username = credentials.getUsername();
-			password = credentials.getPassword();	
+			credentials = objectMapper.readValue(inputStream, Credentials.class);	
 			
 		} catch (IOException e) {}
     	
-        return authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
+        UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = 
+    			new UsernamePasswordAuthenticationToken(credentials.getUsername(), credentials.getPassword()); 
+    	return getAuthenticationManager().authenticate(usernamePasswordAuthenticationToken);
     }
 
     // Extracting the required screens (user's privileges) to be displayed to the user who is about to login
@@ -99,15 +89,14 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
     											AuthenticationException authenticationException) 
     				throws IOException {
     	
-    	//authenticationResponseHandler.refuseRequest(response, HttpStatus.BAD_REQUEST.value(), "Invalid credentials");
     	response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setStatus(HttpStatus.BAD_REQUEST.value());
+
+        AuthenticationErrorMessage authenticationErrorMessage = new AuthenticationErrorMessage();
+        authenticationErrorMessage.setError("Invalid credentials");
+        
         PrintWriter writer = response.getWriter();
-        
-        ObjectNode errorMessage = objectMapper.createObjectNode();
-        errorMessage.put("message", "Invalid credentials");        
-        
-        writer.write(objectMapper.writeValueAsString(errorMessage));
+        writer.write(objectMapper.writeValueAsString(authenticationErrorMessage));
         writer.flush();
     }
     
