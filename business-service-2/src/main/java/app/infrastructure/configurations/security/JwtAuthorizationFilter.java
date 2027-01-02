@@ -5,6 +5,7 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Iterator;
 
+import javax.crypto.SecretKey;
 import javax.servlet.FilterChain;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -26,6 +27,8 @@ import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.MalformedJwtException;
 import io.jsonwebtoken.UnsupportedJwtException;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
 
 public class JwtAuthorizationFilter extends OncePerRequestFilter {
@@ -48,13 +51,16 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
 				!authorizationHeaderValue.trim().isEmpty() && 
 				authorizationHeaderValue.startsWith("Bearer ")) {
         	
+			byte[] decodedJwtSecret = Decoders.BASE64.decode(systemSecurityConfiguration.getJwtSecret());    	
+	    	SecretKey signingKey = Keys.hmacShaKeyFor(decodedJwtSecret);
+	    	
         	String token = authorizationHeaderValue.replace("Bearer ", "");
 
         	Jws<Claims> parsedToken = null;
         	try {
         		
         		parsedToken = Jwts.parserBuilder()
-			                        .setSigningKey(systemSecurityConfiguration.getJwtSecret().getBytes())
+			                        .setSigningKey(signingKey)
 			                        .build()
 			                        .parseClaimsJws(token);
         		
@@ -84,7 +90,9 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
             	authorities.add(authority);
 			}
                         
-            SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(username, null, authorities));
+            UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = 
+            		new UsernamePasswordAuthenticationToken(username, null, authorities);
+            SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
         }
         
         filterChain.doFilter(request, response);

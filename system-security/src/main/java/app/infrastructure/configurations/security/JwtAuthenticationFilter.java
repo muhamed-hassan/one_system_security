@@ -8,6 +8,7 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.Iterator;
 
+import javax.crypto.SecretKey;
 import javax.servlet.FilterChain;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -26,6 +27,7 @@ import app.persistence.entities.CustomGrantedAuthority;
 import app.persistence.entities.SystemSecurityConfiguration;
 import app.persistence.entities.User;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilter {
@@ -62,7 +64,14 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
     protected void successfulAuthentication(HttpServletRequest request, HttpServletResponse response, 
 											FilterChain filterChain, Authentication authentication) {
     	
+    	byte[] decodedJwtSecret = Decoders.BASE64.decode(systemSecurityConfiguration.getJwtSecret());    	
+    	SecretKey signingKey = Keys.hmacShaKeyFor(decodedJwtSecret);    	
+    	
     	User user = (User) authentication.getPrincipal();
+    	
+    	Date jwtIssuanceDate = new Date();
+    	Date jwtExpirationDate = new Date(System.currentTimeMillis() + systemSecurityConfiguration.getJwtExpiration());
+    	
     	Collection<? extends GrantedAuthority> authorities = user.getAuthorities();
     	Iterator<? extends GrantedAuthority> iterator = authorities.iterator();	
     	ArrayList<String> roles = new ArrayList<String>(); 
@@ -73,12 +82,12 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
 		}	    
                
         String token = Jwts.builder()
-                        .signWith(Keys.hmacShaKeyFor(systemSecurityConfiguration.getJwtSecret().getBytes()))
+                        .signWith(signingKey)
                         .setHeaderParam("typ", "jwt")
                         .setIssuer(systemSecurityConfiguration.getAutomatedSystemName())
                         .setSubject(user.getUsername())
-                        .setIssuedAt(new Date())
-                        .setExpiration(new Date(System.currentTimeMillis() + systemSecurityConfiguration.getJwtExpiration()))
+                        .setIssuedAt(jwtIssuanceDate)
+                        .setExpiration(jwtExpirationDate)
                         .claim("rol", roles)
                         .compact();
         response.addHeader("Authorization", "Bearer " + token);
